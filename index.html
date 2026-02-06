@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>home909 • Student Feedback Web App</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>home909</h1>
+        <p>Anonymous, constructive classroom feedback</p>
+      </div>
+      <div class="pill">Web prototype (Glide-style flow)</div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar card">
+        <h2>Schools</h2>
+        <div class="row">
+          <input id="newSchoolName" placeholder="Create school" maxlength="80" />
+          <button id="addSchoolBtn">Add</button>
+        </div>
+        <div id="schoolList" class="list"></div>
+      </aside>
+
+      <section class="content">
+        <section class="card hero" id="welcomeCard">
+          <h2>Welcome 👋</h2>
+          <p>Select a school to view teachers, classes, students, and submit anonymous ratings.</p>
+        </section>
+
+        <section id="schoolPanel" class="hidden">
+          <div class="card school-header">
+            <div>
+              <h2 id="schoolTitle"></h2>
+              <p class="muted">No user identity is collected or shown.</p>
+            </div>
+          </div>
+
+          <div class="tabs" id="tabs">
+            <button data-tab="teachers" class="active">Teachers</button>
+            <button data-tab="classes">Classes</button>
+          </div>
+
+          <section id="tab-teachers" class="card"></section>
+          <section id="tab-classes" class="card hidden"></section>
+        </section>
+      </section>
+    </main>
+
+    <dialog id="ratingDialog">
+      <form method="dialog" id="ratingForm">
+        <h3 id="ratingTitle">Give Rating</h3>
+        <p class="muted">Constructive feedback only. Rating is anonymous by default.</p>
+
+        <div class="grid-2">
+          <label>Teaching (1-5)<input name="score_teaching" type="number" min="1" max="5" required /></label>
+          <label>Kindness (1-5)<input name="score_kindness" type="number" min="1" max="5" required /></label>
+          <label>Fairness (1-5)<input name="score_fairness" type="number" min="1" max="5" required /></label>
+          <label>Friendliness (1-5)<input name="score_friendliness" type="number" min="1" max="5" required /></label>
+        </div>
+
+        <label>Comment (optional, max 280)
+          <textarea name="comment" maxlength="280" placeholder="Share respectful, helpful feedback..."></textarea>
+        </label>
+
+        <div class="dialog-actions">
+          <button value="cancel" class="ghost">Cancel</button>
+          <button value="submit" id="submitRatingBtn">Submit Anonymous Rating</button>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="script.js"></script>
+  </body>
+</html>
